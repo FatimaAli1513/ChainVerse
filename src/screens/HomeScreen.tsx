@@ -11,9 +11,10 @@ import {STORIES, Story} from '../data/stories';
 
 type HomeScreenProps = {
   onSelectStory: (story: Story) => void;
+  onOpenPrivacyPolicy: () => void;
 };
 
-const HomeScreen = ({onSelectStory}: HomeScreenProps) => {
+const HomeScreen = ({onSelectStory, onOpenPrivacyPolicy}: HomeScreenProps) => {
   const insets = useSafeAreaInsets();
 
   const renderStoryCard = ({item}: {item: Story}) => (
@@ -50,6 +51,15 @@ const HomeScreen = ({onSelectStory}: HomeScreenProps) => {
         keyExtractor={item => item.id}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
+        ListFooterComponent={
+          <TouchableOpacity
+            onPress={onOpenPrivacyPolicy}
+            style={styles.privacyLink}
+            accessibilityRole="button"
+            accessibilityLabel="Open Privacy Policy">
+            <Text style={styles.privacyLinkText}>Privacy Policy</Text>
+          </TouchableOpacity>
+        }
       />
     </View>
   );
@@ -135,6 +145,17 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: '#F0B90B',
+  },
+  privacyLink: {
+    alignItems: 'center',
+    paddingVertical: 20,
+    marginTop: 8,
+  },
+  privacyLinkText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#5E6673',
+    textDecorationLine: 'underline',
   },
 });
 
